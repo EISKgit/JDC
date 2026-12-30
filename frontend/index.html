@@ -18,6 +18,15 @@
     <title>JDC — Just a Daily Companion</title>
   </head>
   <body>
+    <!-- Subtle, theme-aware floating background glows (motion, reduced-motion safe) -->
+    <div id="bg-motion" aria-hidden="true">
+      <div class="orb" style="--x:8%;--y:14%;--w:620px;--h:620px;--c:color-mix(in srgb, var(--primary) 44%, transparent);--d:20s;--dl:-6s;--tx:34px;--ty:-28px;"></div>
+      <div class="orb" style="--x:80%;--y:72%;--w:560px;--h:560px;--c:color-mix(in srgb, var(--good) 36%, transparent);--d:24s;--dl:-14s;--tx:-30px;--ty:22px;"></div>
+      <div class="orb" style="--x:52%;--y:18%;--w:360px;--h:360px;--c:color-mix(in srgb, var(--primary) 28%, transparent);--d:16s;--dl:-9s;--tx:26px;--ty:20px;"></div>
+      <div class="orb" style="--x:90%;--y:44%;--w:440px;--h:440px;--c:color-mix(in srgb, var(--good) 28%, transparent);--d:22s;--dl:-20s;--tx:-24px;--ty:-18px;"></div>
+      <div class="orb" style="--x:20%;--y:80%;--w:500px;--h:500px;--c:color-mix(in srgb, var(--primary) 34%, transparent);--d:18s;--dl:-4s;--tx:30px;--ty:-24px;"></div>
+      <div class="orb" style="--x:72%;--y:10%;--w:320px;--h:320px;--c:color-mix(in srgb, var(--good) 26%, transparent);--d:14s;--dl:-11s;--tx:-28px;--ty:26px;"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

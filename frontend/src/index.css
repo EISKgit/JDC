@@ -99,6 +99,52 @@ body {
   line-height: 1.5;
 }
 
+/* ---------- Background motion: subtle theme-aware floating glows ---------- */
+/* Decorative only: sits behind all content, never blocks interaction, and
+   respects prefers-reduced-motion. Colours use theme tokens so they adapt to
+   light/dark mode without hurting contrast. */
+#bg-motion {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.5;
+  will-change: transform;
+  animation: float var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--dl);
+}
+
+.orb:nth-child(even) {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--tx, 30px), var(--ty, -25px), 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+    filter: blur(48px);
+  }
+}
+
 button,
 input,
 textarea,
