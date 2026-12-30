@@ -99,34 +99,48 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- Background motion: subtle theme-aware floating glows ---------- */
-/* Decorative only: sits behind all content, never blocks interaction, and
-   respects prefers-reduced-motion. Colours use theme tokens so they adapt to
-   light/dark mode without hurting contrast. */
+/* ---------- Background motion: a few theme-aware floating objects ---------- */
+/* Day dots + stars that gently drift behind all content. Relate to the app's
+   daily-tracking theme (check-in dots / achievement stars). Colours use theme
+   tokens so they adapt to light/dark mode without hurting contrast.
+   Decorative only: behind everything, pointer-events: none, and respects
+   prefers-reduced-motion. */
 #bg-motion {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 0;
 }
 
-.orb {
+.bg-object {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: var(--w);
-  height: var(--h);
+  width: var(--s);
+  height: var(--s);
   background: var(--c);
-  border-radius: 50%;
-  filter: blur(48px);
-  opacity: 0.5;
+  opacity: 0.55;
+  filter: blur(6px);
   will-change: transform;
   animation: float var(--d) ease-in-out infinite alternate;
   animation-delay: var(--dl);
 }
 
-.orb:nth-child(even) {
-  animation-direction: alternate-reverse;
+/* Day dots: small filled circles (like daily check-in dots). */
+.dot {
+  border-radius: 50%;
+}
+
+/* Stars: small achievement markers. */
+.star {
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z' fill='white'/%3E%3C/svg%3E");
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  background: var(--c);
 }
 
 @keyframes float {
@@ -134,14 +148,13 @@ body {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(var(--tx, 30px), var(--ty, -25px), 0) scale(1.1);
+    transform: translate3d(var(--dx, 24px), var(--dy, -18px), 0) scale(1.15);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb {
+  .bg-object {
     animation: none;
-    filter: blur(48px);
   }
 }
 
