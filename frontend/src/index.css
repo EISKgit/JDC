@@ -99,12 +99,12 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- Background motion: a few theme-aware floating objects ---------- */
-/* Day dots + stars that gently drift behind all content. Relate to the app's
-   daily-tracking theme (check-in dots / achievement stars). Colours use theme
-   tokens so they adapt to light/dark mode without hurting contrast.
-   Decorative only: behind everything, pointer-events: none, and respects
-   prefers-reduced-motion. */
+/* ---------- Background motion: theme-aware constellation ---------- */
+/* Nodes + connecting lines that drift and pulse behind all content.
+   On-theme for a daily-companion app: "connecting the dots of your life."
+   Colours use theme tokens so they adapt to light/dark mode without hurting
+   contrast. Decorative only: behind everything, pointer-events: none, and
+   respects prefers-reduced-motion. */
 #bg-motion {
   position: fixed;
   inset: 0;
@@ -113,34 +113,43 @@ body {
   z-index: 0;
 }
 
-.bg-object {
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.link {
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  fill: none;
+  opacity: 0.35;
+  will-change: stroke, opacity;
+  animation: pulse var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--dl);
+}
+
+.link:nth-child(even) {
+  animation-direction: alternate-reverse;
+}
+
+/* Nodes: small drifting circles (the "dots" being connected). */
+.node {
   position: absolute;
   left: var(--x);
   top: var(--y);
   width: var(--s);
   height: var(--s);
+  border-radius: 50%;
   background: var(--c);
-  opacity: 0.55;
-  filter: blur(6px);
+  opacity: 0.6;
+  filter: blur(4px);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
   will-change: transform;
   animation: float var(--d) ease-in-out infinite alternate;
   animation-delay: var(--dl);
-}
-
-/* Day dots: small filled circles (like daily check-in dots). */
-.dot {
-  border-radius: 50%;
-}
-
-/* Stars: small achievement markers. */
-.star {
-  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z' fill='white'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z' fill='white'/%3E%3C/svg%3E");
-  mask-size: contain;
-  -webkit-mask-size: contain;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  background: var(--c);
 }
 
 @keyframes float {
@@ -148,12 +157,26 @@ body {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(var(--dx, 24px), var(--dy, -18px), 0) scale(1.15);
+    transform: translate3d(var(--dx, 28px), var(--dy, -22px), 0) scale(1.2);
+  }
+}
+
+@keyframes pulse {
+  from {
+    stroke: var(--text-muted);
+    opacity: 0.25;
+    stroke-width: 1;
+  }
+  to {
+    stroke: var(--primary);
+    opacity: 0.55;
+    stroke-width: 2;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-object {
+  .node,
+  .link {
     animation: none;
   }
 }

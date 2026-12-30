@@ -18,16 +18,36 @@
     <title>JDC — Just a Daily Companion</title>
   </head>
   <body>
-    <!-- A few theme-aware floating objects in the background (day dots + stars).
-         Reduced-motion safe; sits behind all content and never blocks interaction. -->
+    <!-- Background constellation: nodes + connecting lines that drift & pulse.
+         On-theme for a daily-companion app ("connecting the dots of your life").
+         Decorative only: behind all content, pointer-events: none, reduced-motion safe. -->
     <div id="bg-motion" aria-hidden="true">
-      <div class="bg-object dot" style="--x:10%;--y:16%;--s:14px;--c:var(--primary);--d:16s;--dl:-4s;--dx:26px;--dy:-20px;"></div>
-      <div class="bg-object dot" style="--x:82%;--y:78%;--s:11px;--c:var(--good);--d:20s;--dl:-12s;--dx:-22px;--dy:18px;"></div>
-      <div class="bg-object dot" style="--x:48%;--y:12%;--s:16px;--c:var(--mid);--d:14s;--dl:-8s;--dx:22px;--dy:16px;"></div>
-      <div class="bg-object dot" style="--x:90%;--y:42%;--s:12px;--c:var(--primary);--d:18s;--dl:-18s;--dx:-20px;--dy:-14px;"></div>
-      <div class="bg-object dot" style="--x:18%;--y:82%;--s:13px;--c:var(--good);--d:15s;--dl:-2s;--dx:24px;--dy:-18px;"></div>
-      <div class="bg-object star" style="--x:68%;--y:10%;--s:13px;--c:var(--primary);--d:13s;--dl:-10s;--dx:-18px;--dy:22px;"></div>
-      <div class="bg-object star" style="--x:28%;--y:72%;--s:11px;--c:var(--good);--d:17s;--dl:-6s;--dx:20px;--dy:-16px;"></div>
+      <svg class="constellation" preserveAspectRatio="none">
+        <line class="link" x1="120" y1="90"  x2="320" y2="210"  style="--d:10s;--dl:-2s" />
+        <line class="link" x1="320" y1="210" x2="560" y2="140"  style="--d:13s;--dl:-7s" />
+        <line class="link" x1="560" y1="140" x2="820" y2="300"  style="--d:11s;--dl:-4s" />
+        <line class="link" x1="120" y1="90"  x2="200" y2="340"  style="--d:15s;--dl:-9s" />
+        <line class="link" x1="200" y1="340" x2="420" y2="260"  style="--d:12s;--dl:-1s" />
+        <line class="link" x1="420" y1="260" x2="700" y2="380"  style="--d:14s;--dl:-11s" />
+        <line class="link" x1="700" y1="380" x2="920" y2="220"  style="--d:10s;--dl:-5s" />
+        <line class="link" x1="920" y1="220" x2="820" y2="560"  style="--d:16s;--dl:-13s" />
+        <line class="link" x1="820" y1="560" x2="600" y2="640"  style="--d:12s;--dl:-8s" />
+        <line class="link" x1="600" y1="640" x2="340" y2="580"  style="--d:14s;--dl:-3s" />
+        <line class="link" x1="340" y1="580" x2="150" y2="460"  style="--d:11s;--dl:-6s" />
+        <line class="link" x1="150" y1="460" x2="120" y2="90"   style="--d:13s;--dl:-10s" />
+        <line class="link" x1="320" y1="210" x2="420" y2="260"  style="--d:9s;--dl:-12s" />
+        <line class="link" x1="700" y1="380" x2="600" y2="640"  style="--d:10s;--dl:-14s" />
+      </svg>
+      <div class="node" style="--x:12%;--y:14%;--s:10px;--c:var(--primary);--d:16s;--dl:-4s;--dx:30px;--dy:-24px;"></div>
+      <div class="node" style="--x:32%;--y:33%;--s:13px;--c:var(--good);--d:20s;--dl:-12s;--dx:-26px;--dy:20px;"></div>
+      <div class="node" style="--x:56%;--y:22%;--s:11px;--c:var(--primary);--d:14s;--dl:-8s;--dx:24px;--dy:16px;"></div>
+      <div class="node" style="--x:82%;--y:47%;--s:14px;--c:var(--good);--d:18s;--dl:-18s;--dx:-22px;--dy:-14px;"></div>
+      <div class="node" style="--x:70%;--y:60%;--s:12px;--c:var(--primary);--d:15s;--dl:-11s;--dx:28px;--dy:-18px;"></div>
+      <div class="node" style="--x:34%;--y:91%;--s:15px;--c:var(--good);--d:22s;--dl:-2s;--dx:-30px;--dy:24px;"></div>
+      <div class="node" style="--x:18%;--y:73%;--s:9px;--c:var(--mid);--d:13s;--dl:-6s;--dx:22px;--dy:-22px;"></div>
+      <div class="node" style="--x:90%;--y:10%;--s:10px;--c:var(--mid);--d:17s;--dl:-15s;--dx:-24px;--dy:28px;"></div>
+      <div class="node" style="--x:60%;--y:99%;--s:12px;--c:var(--primary);--d:19s;--dl:-1s;--dx:20px;--dy:-20px;"></div>
+      <div class="node" style="--x:8%;--y:45%;--s:11px;--c:var(--good);--d:15s;--dl:-10s;--dx:26px;--dy:14px;"></div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
